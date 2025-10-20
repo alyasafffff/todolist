@@ -1,5 +1,6 @@
 package com.example.todolist
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
@@ -36,6 +37,13 @@ class TodoActivity : AppCompatActivity() {
 
         setupRecyclerView()
         initializeData()
+        registerEvents()
+    }
+
+    fun registerEvents(){
+        activitiBinding.tombolTambah.setOnClickListener{
+            toCreateTodoPage()
+        }
     }
 
     fun setupRecyclerView(){
@@ -56,5 +64,11 @@ class TodoActivity : AppCompatActivity() {
 
             todoAdapter.updateDataShet(data)
         }
+    }
+
+    fun toCreateTodoPage(){
+        val intent = Intent(this, CreateTodoActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 }
