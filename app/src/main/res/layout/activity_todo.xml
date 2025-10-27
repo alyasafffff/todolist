@@ -50,7 +50,9 @@
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
             android:src="@drawable/baseline_playlist_add_24"
-            app:tint="@android:color/black"/>
+            app:tint="@android:color/black"
+            app:backgroundTint="@color/grey"
+            />
     </RelativeLayout>
 
 </LinearLayout>

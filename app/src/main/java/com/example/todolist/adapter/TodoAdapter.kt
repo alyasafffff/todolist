@@ -6,10 +6,18 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.todolist.databinding.ItemTodoBinding
 import com.example.todolist.entity.Todo
+import java.security.PrivateKey
 
 class TodoAdapter(
-    private val dataset: MutableList<Todo>
+    private val dataset: MutableList<Todo>,
+    private val events: TodoItemEvents,
 ): RecyclerView.Adapter<TodoAdapter.CustomViewHolder>() {
+
+    interface TodoItemEvents{
+        fun onDelete(todo: Todo)
+
+        fun onEdit(todo: Todo)
+    }
 
     inner class  CustomViewHolder(
         val view: ItemTodoBinding
@@ -17,6 +25,18 @@ class TodoAdapter(
             fun bindData(data:Todo){
                 view.judul.text = data.title
                 view.deskripsi.text = data.description
+
+                // klik lama
+                view.root.setOnLongClickListener{
+                    //ketika di klik lama
+
+                    events.onDelete(todo = data )
+                    true
+                }
+                view.root.setOnClickListener{
+                    events.onEdit(data)
+                }
+
             }
     }
 

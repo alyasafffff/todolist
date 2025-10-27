@@ -22,6 +22,16 @@ class CreateTodoActivity : AppCompatActivity() {
         activityBinding = ActivityCreateTodoBinding.inflate(layoutInflater)
         setContentView(activityBinding.root)
 
+        setSupportActionBar(activityBinding.toolbar)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDisplayShowHomeEnabled(true)
+
+        activityBinding.toolbar.setNavigationOnClickListener {
+
+            finish()
+
+        }
+
         todoUsecase = TodoUsecase()
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
